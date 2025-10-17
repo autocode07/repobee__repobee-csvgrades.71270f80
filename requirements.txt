@@ -1,0 +1,2 @@
+repobee>=3.5.0
+dataclasses>='0.7';python_version<'3.7'
