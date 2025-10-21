@@ -36,7 +36,6 @@ grades_category = plug.cli.category(
 
 def callback(args: argparse.Namespace) -> None:
     results_file = args.hook_results_file
-    grades_file = args.grades_file
     hook_results_mapping = _file.read_results_file(results_file)
     if "list-issues" not in hook_results_mapping:
         raise _exception.FileError(
@@ -55,21 +54,9 @@ def callback(args: argparse.Namespace) -> None:
             "--all flag, or run this command with --allow-other-states to "
             "record grades anyway."
         )
-
-    grade_specs = list(
-        map(_containers.GradeSpec.from_format, args.grade_specs)
-    )
     grades = _grades.Grades(grades_file, args.assignments, grade_specs)
     grades.check_users(
         itertools.chain.from_iterable([t.members for t in args.students])
-    )
-    new_grades = _marker.mark_grades(
-        grades,
-        hook_results_mapping,
-        args.students,
-        args.assignments,
-        args.teachers,
-        grade_specs,
     )
     if new_grades:
         _file.write_edit_msg(
