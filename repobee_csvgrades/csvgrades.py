@@ -42,19 +42,6 @@ def callback(args: argparse.Namespace) -> None:
         raise _exception.FileError(
             "can't locate list-issues metainfo in hook results"
         )
-    if (
-        not args.allow_other_states
-        and plug.IssueState(
-            hook_results_mapping["list-issues"][0].data["state"]
-        )
-        != plug.IssueState.ALL
-    ):
-        raise _exception.FileError(
-            "`repobee issues list` was not run with the --all flag. This may "
-            "cause grading issues to be missed. Re-run `issues list` with the "
-            "--all flag, or run this command with --allow-other-states to "
-            "record grades anyway."
-        )
 
     grade_specs = list(
         map(_containers.GradeSpec.from_format, args.grade_specs)
