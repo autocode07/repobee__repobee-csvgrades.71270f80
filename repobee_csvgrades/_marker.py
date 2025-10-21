@@ -32,23 +32,8 @@ class _SpeccedIssue:
     issue: plug.platform.Issue = dataclasses.field(compare=False)
 
 def get_authorized_issues(issues, teachers, grade_spec, repo_name):
-    matched_issues = [
-        issue for issue in issues if re.match(grade_spec.regex, issue.title)
-    ]
-    authorized = [
-        issue for issue in matched_issues if issue.author in teachers
-    ]
-    unauthorized = [
-        issue for issue in matched_issues if issue.author not in teachers
-    ]
-    if unauthorized:
-        for issue in unauthorized:
-            LOGGER.warning(
-                "Grading issue {}#{} by unauthorized user {}".format(
-                    repo_name, issue.number, issue.author
-                )
-            )
-    return authorized
+    """TODO: Implement this function"""
+    return [issue for issue in issues if issue.author in teachers]
 
 
 def mark_grade(
