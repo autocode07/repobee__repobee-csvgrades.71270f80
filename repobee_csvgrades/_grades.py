@@ -38,8 +38,6 @@ class Grades:
         usr, repo = key
         row = self._usr_to_row[usr]
         col = self._repo_to_col[repo]
-        self._contents[row][col] = value
-
     def set(self, usr, repo, value) -> str:
         old = self[usr, repo]
         try:
@@ -48,8 +46,8 @@ class Grades:
             raise _exception.FileError(
                 "grades file contains unknown grade symbol {}".format(old)
             ) from exc
-        if old_spec.priority < value.priority:
-            raise _exception.GradingError("try to set higher priority grade")
+        self[usr, repo] = value.symbol
+        return old_spec
         self[usr, repo] = value.symbol
         return old_spec
 
