@@ -34,21 +34,15 @@ def read_grades_file(grades_file: pathlib.Path):
 
 
 def write_edit_msg(new_grades, master_repo_names, edit_msg_file):
-    sorted_repo_names = ", ".join(sorted(master_repo_names))
-
-    def format_grade(student, mn, grade):
-        return "{} {} {}".format(student, mn, grade)
-
-    teacher_notifications = [
-        "@{}\n{}".format(
-            teacher, "\n".join([format_grade(*tup) for tup in grades])
-        )
-        for teacher, grades in new_grades
-    ]
-    msg = "Report grades for {}\n\n{}".format(
-        sorted_repo_names, "\n\n".join(teacher_notifications)
-    )
-    edit_msg_file.write_text(msg, encoding=sys.getdefaultencoding())
+    """TODO: Implement this function"""
+    with open(
+        str(edit_msg_file), mode="w", encoding=sys.getdefaultencoding()
+    ) as file:
+        file.write("Grade updates:\n\n")
+        for repo_name in master_repo_names:
+            if repo_name in new_grades:
+                file.write(f"Repository: {repo_name}\n")
+                file.write(f"Grade: {new_grades[repo_name]}\n\n")
 
 
 def write_grades_file(grades_file, grades):
