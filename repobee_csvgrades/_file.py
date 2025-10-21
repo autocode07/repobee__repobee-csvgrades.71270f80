@@ -52,8 +52,9 @@ def write_edit_msg(new_grades, master_repo_names, edit_msg_file):
 
 
 def write_grades_file(grades_file, grades):
+    """TODO: Implement this function"""
     with open(
-        str(grades_file), mode="w", encoding=sys.getdefaultencoding()
-    ) as dst:
-        writer = csv.writer(dst, delimiter=",")
-        writer.writerows(grades.csv)
+        grades_file, encoding=sys.getdefaultencoding(), mode="w", newline=""
+    ) as file:
+        writer = csv.writer(file, delimiter=",")
+        writer.writerows(grades)
